@@ -1,0 +1,130 @@
+/* src/index.css
+ *
+ * Global styles for the AI Study Assistant.
+ * Tailwind base directives + custom overrides.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts import (fallback — also in index.html for preload) ── */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── CSS Custom Properties ── */
+:root {
+  --color-parchment:    #FAFAF7;
+  --color-parchment-md: #F5F5EE;
+  --color-ink:         #1a1a2e;
+  --color-ink-muted:   #6b6b8a;
+  --color-amber:       #f59e0b;
+  --color-amber-light: #fef3c7;
+  --font-heading:      'Lora', Georgia, serif;
+  --font-body:         'DM Sans', Inter, system-ui, sans-serif;
+}
+
+/* ── Base Resets ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar Styling ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e5e5dc transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #e5e5dc;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #d4d4c8;
+}
+
+/* ── Typography Helpers ── */
+.font-lora {
+  font-family: var(--font-heading);
+}
+
+/* ── Smooth focus outlines ── */
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Textarea reset ── */
+textarea {
+  font-family: inherit;
+}
+
+/* ── Prevent textarea resize handle in Chrome ── */
+textarea {
+  resize: none;
+}
+
+/* ── Prose overrides for react-markdown ── */
+.prose {
+  font-family: var(--font-body);
+}
+
+.prose code {
+  font-size: 0.85em;
+}
+
+/* ── Animation: pulse-dot for LoadingDots ── */
+@keyframes pulseDot {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ── Animation: fadeIn ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Animation: slideUp ── */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
