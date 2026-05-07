@@ -12,7 +12,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  baseURL: '/api',
   timeout: 180000, // 3 minutes — generation can be slow on first load
   headers: {
     'Content-Type': 'application/json',
